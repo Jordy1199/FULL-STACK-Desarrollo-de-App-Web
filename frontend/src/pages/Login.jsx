@@ -18,6 +18,7 @@ const Login = () => {
     const navigate = useNavigate();
     const { register, handleSubmit, formState: { errors } } = useForm()
     const {fetchDataBackend,loading} = useFetch()
+    
     const {setToken, setRol} = storeAuth()
 
     const loginUser = async (dataForm) => {

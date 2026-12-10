@@ -1,5 +1,9 @@
+import storeProfile from "../../context/storeProfile"
+
 /* eslint-disable no-unused-vars */
 export const CardProfile = () => {
+    const {user} = storeProfile()
+    console.log(user)
 
 
     
@@ -24,30 +28,30 @@ export const CardProfile = () => {
 
             {/* Nombre del usuario */}
             <div className="self-start">
-                <b>Nombre:</b><p className="inline-block ml-3"></p>
+                <b>Nombre:</b><p className="inline-block ml-3">{user?.nombre || "Test"}</p>
             </div>
 
 
             {/* Apellido del usuario */}
             <div className="self-start">
-                <b>Apellido:</b><p className="inline-block ml-3"></p>
+                <b>Apellido:</b><p className="inline-block ml-3">{user?.apellido || "Test"}</p>
             </div >
 
 
             {/* Dirección del usuario */}
             <div className="self-start">
-                <b>Dirección:</b><p className="inline-block ml-3"></p>
+                <b>Dirección:</b><p className="inline-block ml-3">{user?.direccion || "Test"}</p>
             </div>
 
 
             {/* Teléfono del usuario */}
             <div className="self-start">
-                <b>Teléfono:</b><p className="inline-block ml-3"></p>
+                <b>Teléfono:</b><p className="inline-block ml-3">{user?.celular || "Test"}</p>
             </div>
 
             {/* Correo del usuario */}
             <div className="self-start">
-                <b>Correo:</b><p className="inline-block ml-3"></p>
+                <b>Correo:</b><p className="inline-block ml-3">{user?.email || "Test"}</p>
             </div>
         </div>
     )

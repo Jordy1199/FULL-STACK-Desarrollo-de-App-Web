@@ -16,8 +16,21 @@ import Reset from './pages/Reset'
 import Panel from './pages/Panel'
 import PublicRoute from './Routes/PublicRoute'
 import ProtectedRoute from './Routes/ProtectedRoute'
+import storeProfile from './context/storeProfile'
+import storeAuth from './context/storeAuth'
+import { useEffect } from 'react'
 
 function App() {
+  
+  const {profile} = storeProfile()
+  const {token} = storeAuth()
+
+  useEffect(()=>{
+    if(token){
+      profile()
+    }
+  },[token])
+
   return (
     <>
       <BrowserRouter>
